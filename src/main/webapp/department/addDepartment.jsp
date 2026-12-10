@@ -15,7 +15,7 @@ ${error}
 </c:if>
 
 
-<form action="DepartmentServlet" method="POST">
+<form action="${pageContext.request.contextPath}/DepartmentServlet" method="POST">
 
 
 Department Name: <input type="text" name="deptname" required> <br><br>

@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import repository.DepartmentDAO;
 import repository.EmployeeDAO;
 
 @WebServlet("/DeleteServlet")
@@ -21,24 +22,23 @@ public class DeleteServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
+    	 try {
 
-        try {
+             int id = Integer.parseInt(request.getParameter("id"));
 
-            int id = Integer.parseInt(request.getParameter("id"));
+             DepartmentDAO.deleteDepartment(id);
 
-            EmployeeDAO.deleteEmployee(id);
+             response.sendRedirect(
+                     request.getContextPath() + "/listDepartment");
 
-            response.sendRedirect(
-                    request.getContextPath() + "/listEmployee");
+         } catch (NumberFormatException e) {
 
-        } catch (NumberFormatException e) {
+             response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                     "Invalid department ID.");
 
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                    "Invalid employee ID.");
+         } catch (SQLException | ClassNotFoundException e) {
 
-        } catch (SQLException | ClassNotFoundException e) {
-
-            throw new ServletException(e);
-        }
-    }
+             throw new ServletException(e);
+         }
+     }
 }
