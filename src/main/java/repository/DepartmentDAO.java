@@ -55,37 +55,6 @@ public class DepartmentDAO {
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	  // DELETE DEPARTMENT
     public static void deleteDepartment(int id) throws ClassNotFoundException, SQLException {
         String sql = "DELETE FROM department WHERE id=?";
@@ -101,11 +70,59 @@ public class DepartmentDAO {
         }
         ps.close();
         con.close();
+    } //END OF DELETE
+	
+	
+	
+    //Get department by id
+    
+    public static Department getDepartmentById(int id) throws ClassNotFoundException, SQLException {
+        String sql = "SELECT * FROM department WHERE id=?";
+        Connection con = DBConnection.myConnection();
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setInt(1, id);
+        ResultSet rs = ps.executeQuery();
+
+        Department dept = null;
+        if (rs.next()) {
+            dept = new Department();
+            dept.setId(rs.getInt("id"));
+            dept.setName(rs.getString("name"));
+            dept.setDescription(rs.getString("description"));
+        }
+        rs.close();
+        ps.close();
+        con.close();
+        return dept;
     }
-	
-	
-	
-	
+    
+    
+    
+    
+    
+
+    
+    // EDIT DEPARTMENT
+    public static void updateDepartment(Department dept) throws ClassNotFoundException, SQLException {
+        String sql = "UPDATE department SET name=?, description=? WHERE id=?";
+        Connection con = DBConnection.myConnection();
+        PreparedStatement ps = con.prepareStatement(sql);
+        ps.setString(1, dept.getName());
+        ps.setString(2, dept.getDescription());
+        ps.setInt(3, dept.getId());
+
+        int row = ps.executeUpdate();
+        if (row > 0) {
+            System.out.println("Department Update Successful");
+        } else {
+            System.out.println("Department Update Failed");
+        }
+        ps.close();
+        con.close();
+    } //END OF EDIT
+    
+    
+    
 	
 
 } // End of department DAO

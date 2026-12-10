@@ -14,7 +14,7 @@ import repository.DepartmentDAO;
 /**
  * Servlet implementation class DeleteDeptServlet
  */
-@WebServlet("/DeleteDeptServlet")
+@WebServlet("/DeleteDepartment")
 public class DeleteDeptServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        

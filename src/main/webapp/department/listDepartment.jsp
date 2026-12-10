@@ -25,8 +25,8 @@
                     <td>${dept.name}</td>
                     <td>${dept.description}</td>
                     <td>
-                        <a href="${pageContext.request.contextPath}/editDepartment?id=${dept.id}">Edit</a> |
-                        <a href="${pageContext.request.contextPath}/DeleteDeptServlet?id=${dept.id}" onclick="return confirm('Are you sure you want to delete this department?');">
+                        <a href="${pageContext.request.contextPath}/EditDepartment?id=${dept.id}">Edit</a> |
+                        <a href="${pageContext.request.contextPath}/DeleteDepartment?id=${dept.id}" onclick="return confirm('Are you sure you want to delete this department?');">
                             Delete
                         </a>
                     </td>
