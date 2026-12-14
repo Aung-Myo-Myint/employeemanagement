@@ -11,6 +11,7 @@ public class Employee {
 	private String dob;
 	private String position;
 	private String department;
+	private Integer departmentId;
 	
 	public Employee () {
 		

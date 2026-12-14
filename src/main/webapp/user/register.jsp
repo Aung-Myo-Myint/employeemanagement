@@ -1,4 +1,7 @@
+
+
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,8 +11,10 @@
 <body>
 	<h2>User Registration</h2>
 	<br>
-	
-	<form action="RegisterServlet" method="post">
+	<c:if test="${not empty errorMessage}">
+    <p style="color: red;">${errorMessage}</p>
+</c:if>
+	<form action="${pageContext.request.contextPath}/RegisterServlet" method="post">
 		Email <br>
 		<input type="email" name="email" required placeholder="Enter your email">
 		<br><br>

@@ -33,6 +33,13 @@ cursor: pointer;
 
 <h2>Employee List</h2>
 
+<a href="${pageContext.request.contextPath}/addEmployee.jsp">
+<button type="button">Add New Employee</button>
+</a> 
+<a href="${pageContext.request.contextPath}/user/admindashboard.jsp">
+    <button type="button">Back to dashboard</button>
+</a>
+
 <table>
 
 <tr>
@@ -43,6 +50,7 @@ cursor: pointer;
 <th>Department</th>
 <th>Action</th>
 </tr>
+
 
 <c:forEach var="emp" items="${employees}">
 
@@ -88,9 +96,7 @@ Delete</button>
 
 <br>
 
-<a href="${pageContext.request.contextPath}/addEmployee.jsp">
-<button type="button">Add New Employee</button>
-</a>
+
 
 </body>
 </html>
